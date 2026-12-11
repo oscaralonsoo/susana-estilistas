@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es" data-portada>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Susana Estilistas, peluquería en Valencia</title>
+  <meta name="description" content="Peluquería en Ruzafa, Valencia. Corte, color, mechas y recogidos. Reserva tu hora en un minuto y recoge tus productos en el salón.">
+  <meta name="theme-color" content="#1f1636">
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="preload" href="fuentes/figtree.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="estilo.css">
+  <script type="module" src="web.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#reservar">Ir a reservar</a>
+  <p class="aviso" data-opcional hidden><span class="ancho" data-dato="aviso"></span></p>
+
+  <header class="cabecera ancho">
+    <a class="marca" href="./" data-dato="nombre">Susana Estilistas</a>
+    <nav aria-label="Principal">
+      <a href="#trabajos">Trabajos</a>
+      <a href="#tienda">Tienda</a>
+      <a href="#salon">El salón</a>
+      <a class="pastilla" href="#reservar">Reservar</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="portada ancho" aria-labelledby="t-portada">
+      <div class="saludo">
+        <h1 id="t-portada" data-dato="titular">Corte, color y forma, con estilo.</h1>
+        <p class="entrada" data-dato="sobre">Antes de coger las tijeras hablamos de cómo te peinas cada mañana. Trabajamos con cita, sin solapar clientas, y con color sin amoniaco.</p>
+        <div class="acciones">
+          <a class="boton" href="#reservar">Reservar hora</a>
+          <a class="boton suave" href="#trabajos">Ver trabajos</a>
+        </div>
+      </div>
+      <!-- La carta de colores del salón: mechones de muestra con su número de tinte. -->
+      <ul class="carta" aria-label="Algunos de nuestros colores">
+        <li style="--de:#f3efe6;--a:#d9c9a3"><b>10.31</b> Rubio arena</li>
+        <li style="--de:#e3d9ef;--a:#b9a6d6"><b>9.12</b> Platino lila</li>
+        <li style="--de:#c47447;--a:#7b3a1e"><b>7.44</b> Cobre</li>
+        <li style="--de:#a58463;--a:#5b4030"><b>6.3</b> Avellana</li>
+        <li style="--de:#6b4330;--a:#2e1b12"><b>4.0</b> Castaño</li>
+        <li style="--de:#6d3fd1;--a:#2c1660"><b>3.22</b> Violeta noche</li>
+        <li style="--de:#43355e;--a:#1f1636"><b>1.0</b> Negro azabache</li>
+      </ul>
+    </section>
+
+    <section class="reserva" id="reservar" aria-labelledby="t-reserva">
+      <div class="ancho">
+        <h2 id="t-reserva">Reserva tu hora</h2>
+        <p class="nota-clara">Eliges, te confirmamos por WhatsApp y listo. Si no puedes venir, avísanos.</p>
+        <form id="form-cita" class="pasos" novalidate>
+          <fieldset class="paso">
+            <legend><span class="num">1</span> Qué te hacemos</legend>
+            <div id="servicios" class="servicios"></div>
+          </fieldset>
+          <div class="lado">
+          <fieldset class="paso">
+            <legend><span class="num">2</span> Qué día</legend>
+            <div id="dias" class="dias"></div>
+          </fieldset>
+          <fieldset class="paso">
+            <legend><span class="num">3</span> A qué hora</legend>
+            <div id="horas" class="horas" aria-live="polite"></div>
+          </fieldset>
+          <fieldset class="paso" id="paso-datos">
+            <legend><span class="num">4</span> Tus datos</legend>
+            <div id="datos-cita" class="datos"></div>
+          </fieldset>
+          </div>
+        </form>
+        <p id="sin-reservas" class="nota-clara" hidden>Ahora mismo no podemos enseñarte las horas libres. Llámanos al <a data-llamar data-dato="telefono" href="tel:+34600000010">600 000 010</a> y te buscamos una.</p>
+      </div>
+    </section>
+
+    <section class="trabajos ancho" id="trabajos" aria-labelledby="t-trabajos">
+      <h2 id="t-trabajos">Trabajos recientes</h2>
+      <ul id="galeria" class="galeria"></ul>
+      <p class="mas" data-opcional><a data-instagram href="https://www.instagram.com/susanaestilistas">Más en Instagram, <span>@</span><span data-dato="instagram">susanaestilistas</span></a></p>
+    </section>
+
+    <section class="tienda" id="tienda" aria-labelledby="t-tienda">
+      <div class="ancho">
+        <div class="tienda-cabeza">
+          <h2 id="t-tienda">Para casa</h2>
+          <p>Lo que usamos en el salón. Lo reservas aquí, lo apartamos y lo pagas al recogerlo.</p>
+        </div>
+        <ul id="productos" class="productos"></ul>
+        <div id="cesta" class="cesta" hidden>
+          <p class="cesta-total" aria-live="polite"><span id="cesta-cuenta"></span><b id="cesta-euros"></b></p>
+          <button type="button" class="boton" id="cesta-seguir">Reservar para recoger</button>
+          <form id="form-pedido" class="datos" novalidate hidden></form>
+        </div>
+      </div>
+    </section>
+
+    <section class="salon ancho" id="salon" aria-labelledby="t-salon">
+      <figure class="salon-foto">
+        <img data-foto="salon" alt="El salón" hidden>
+        <div class="salon-dibujo" aria-hidden="true"></div>
+      </figure>
+      <div>
+        <h2 id="t-salon">Dónde estamos</h2>
+        <p class="direccion"><a data-mapa href="https://www.google.com/maps/search/?api=1&query=Calle+de+Sueca+21+Valencia" data-dato="direccion">Calle de Sueca 21, Valencia</a></p>
+        <h3>Horario</h3>
+        <p id="horario">De martes a sábado, de 10:00 a 20:00</p>
+        <div class="acciones">
+          <a class="boton suave" data-llamar href="tel:+34600000010">Llamar</a>
+          <a class="boton suave" data-whatsapp href="https://wa.me/34600000010">WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie ancho">
+    <p data-dato="nombre">Susana Estilistas</p>
+    <p><a href="privacidad.html">Privacidad</a> <a href="aviso-legal.html">Aviso legal</a></p>
+  </footer>
+</body>
+</html>
