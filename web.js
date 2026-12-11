@@ -51,6 +51,8 @@ function pintarDatos() {
     e.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f.direccion)}`;
   }
   for (const e of todos('a[data-instagram]')) e.href = `https://www.instagram.com/${encodeURIComponent(f.instagram)}`;
+  const iniciales = f.nombre.split(/\s+/).filter((p) => /^\p{Lu}/u.test(p)).map((p) => p[0]).join('').slice(0, 3);
+  for (const e of todos('[data-iniciales]')) e.textContent = iniciales || f.nombre[0];
   if (document.documentElement.hasAttribute('data-portada')) {
     document.title = `${f.nombre}, peluquería y tricología`;
     pintarHorario();
@@ -69,9 +71,10 @@ function pintarHorario() {
   const { abre, cierra } = horario();
   const texto = tramos.map(([a, b]) => (a === b ? nombres[a] : b === a + 1 ? `${nombres[a]} y ${nombres[b]}` : `de ${nombres[a]} a ${nombres[b]}`));
   const lista = texto.length > 1 ? `${texto.slice(0, -1).join(', ')} y ${texto.at(-1)}` : texto[0] ?? 'Cerrado por ahora';
-  $('#horario').textContent = tramos.length
+  const frase = tramos.length
     ? `${lista[0].toUpperCase()}${lista.slice(1)}, de ${hora(abre)} a ${hora(cierra)}`
     : lista;
+  for (const e of todos('[data-horario]')) e.textContent = frase;
 }
 
 async function ponerFoto(id) {
@@ -85,6 +88,50 @@ async function ponerFoto(id) {
   return true;
 }
 
+// --- Pelo dibujado: trazos que caen como un mechón, para cuando no hay foto ---
+
+const paletas = {
+  rubio: ['#fbf4e2', '#efe0bb', '#dcc293', '#bd9a64', '#cbbce8'],
+  lila: ['#f3eefc', '#d3c2f3', '#a689e4', '#7449d6', '#4a2a9a'],
+  castano: ['#d9bc9b', '#ad8b69', '#83624a', '#58402f', '#3a251a'],
+  cobre: ['#f5c29c', '#e09663', '#c47447', '#a1552d', '#70341a'],
+};
+const hex = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+/** Cinco tonos entre dos colores, del claro al oscuro. */
+const entre = ([claro, oscuro]) => [0, 0.25, 0.5, 0.75, 1].map((t) => {
+  const [a, b] = [hex(claro), hex(oscuro)];
+  return `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * t)).join(' ')})`;
+});
+
+function dibujarMelena(svg, tonos, n = 1) {
+  const [, , w, h] = svg.getAttribute('viewBox').split(' ').map(Number);
+  let x = n * 7919 + w;
+  const azar = () => { x = (x * 1664525 + 1013904223) % 4294967296; return x / 4294967296; };
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const total = Math.round(w / 3.5);
+  // Cada dibujo con su caída: hacia un lado u otro, más o menos ondulada.
+  const lado = n % 2 ? 1 : -1;
+  const cintura = 0.42 + azar() * 0.12;
+  const ondulado = 0.14 + azar() * 0.1;
+  const trazos = [];
+  for (let i = 0; i < total; i++) {
+    const t = i / (total - 1);
+    const arriba = lerp(0.12 * w, 1.05 * w, t) + (azar() - 0.5) * 24;
+    const medio = lerp(cintura * w, (cintura + 0.34) * w, t) + (azar() - 0.5) * 10;
+    const abajo = lerp(-0.12 * w, 1.02 * w, t) + (azar() - 0.5) * 40;
+    const onda = lado * w * (ondulado + azar() * 0.06);
+    const d = `M${arriba.toFixed(1)} -20C${(medio - onda).toFixed(1)} ${(h * 0.34).toFixed(1)} ${(medio + onda).toFixed(1)} ${(h * 0.62).toFixed(1)} ${abajo.toFixed(1)} ${h + 20}`;
+    // Más brillo en el centro del mechón, como la luz sobre el pelo.
+    const brillo = 1 - Math.abs(t - 0.45) * 1.6 + (azar() - 0.5) * 0.9;
+    const tono = tonos[Math.max(0, Math.min(4, Math.round((1 - brillo) * 4)))];
+    const grueso = (0.6 + azar() * 2.2).toFixed(2);
+    trazos.push(`<path d="${d}" stroke="${tono}" stroke-width="${grueso}" opacity="${(0.55 + azar() * 0.45).toFixed(2)}" pathLength="1" style="--r:${(azar() * 0.7).toFixed(2)}s"/>`);
+  }
+  svg.innerHTML = `<g fill="none" stroke-linecap="round">${trazos.join('')}</g>`;
+}
+
+todos('svg[data-melena]').forEach((svg, i) => dibujarMelena(svg, paletas[svg.dataset.melena], i + 1));
+
 // --- Galería ---
 
 function pintarGaleria() {
@@ -92,8 +139,14 @@ function pintarGaleria() {
     const texto = f[`trabajo${t.n}.texto`];
     const img = crear('img', { alt: texto, hidden: true, loading: 'lazy' });
     img.dataset.foto = `trabajo${t.n}`;
+    const dibujo = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    dibujo.setAttribute('viewBox', '0 0 300 400');
+    dibujo.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+    dibujo.setAttribute('aria-hidden', 'true');
+    dibujo.classList.add('melena');
+    dibujarMelena(dibujo, entre([t.tono[1], t.tono[0]]), t.n);
     const li = crear('li', { style: `--de:${t.tono[1]};--a:${t.tono[0]}` }, crear('figure', {},
-      crear('div', { className: 'mechon' }, img), crear('figcaption', {}, texto)));
+      crear('div', { className: 'mechon' }, dibujo, img), crear('figcaption', {}, texto)));
     li.hidden = !texto && !f[`trabajo${t.n}`];
     return li;
   }));
@@ -122,7 +175,7 @@ function radio(nombre, valor, marcado, contenido, alElegir) {
 function pintarServicios() {
   const lista = servicios.filter((s) => f[`${s.id}.si`]);
   if (!lista.some((s) => s.id === cita.servicio)) cita.servicio = null;
-  $('#servicios').replaceChildren(...lista.map((s) => radio('servicio', s.id, cita.servicio === s.id,
+  $('#servicios-lista').replaceChildren(...lista.map((s) => radio('servicio', s.id, cita.servicio === s.id,
     crear('span', { className: 'servicio' },
       crear('b', {}, s.nombre),
       crear('span', { className: 'precio' }, euros(f[`${s.id}.precio`])),
@@ -191,6 +244,31 @@ function pintarResumen() {
   const dia = cita.dia && diaLargo(cita.dia);
   r.textContent = listo ? `${s.nombre}, el ${dia} a las ${cita.hora}. ${euros(f[`${s.id}.precio`])}.` : 'Elige servicio, día y hora.';
   $('#form-cita .boton').disabled = !listo;
+}
+
+/** Las tarjetas de "Lo que hacemos": qué incluye cada una y desde cuánto. */
+const deTipo = (li) => servicios.filter((s) => li.dataset.tipo.split(' ').includes(s.id) && f[`${s.id}.si`]);
+
+function pintarTipos() {
+  for (const li of todos('[data-tipo]')) {
+    const lista = deTipo(li);
+    li.hidden = !lista.length;
+    if (!lista.length) continue;
+    li.querySelector('.cuales').textContent = lista.map((s) => s.nombre).join(', ');
+    li.querySelector('.desde').textContent = `Desde ${euros(Math.min(...lista.map((s) => f[`${s.id}.precio`])))}`;
+    li.querySelector('a').setAttribute('aria-label', `Reservar ${li.querySelector('h3').textContent.toLowerCase()}`);
+  }
+}
+
+for (const li of todos('[data-tipo]')) {
+  li.querySelector('a').addEventListener('click', () => {
+    const [primero] = deTipo(li);
+    if (!primero || $('#form-cita').hidden) return;
+    otraCita();
+    cita.servicio = primero.id;
+    pintarServicios();
+    pintarHoras();
+  });
 }
 
 // --- Formularios ---
@@ -402,6 +480,7 @@ function pintarTodo() {
   pintarDatos();
   if (!$('#form-cita')) return;
   pintarGaleria();
+  pintarTipos();
   pintarServicios();
   pintarDias();
   pintarHoras();
