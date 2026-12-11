@@ -10,6 +10,7 @@ const precio = (id, grupo, texto, euros) => ({ id, tipo: 'precio', grupo, texto,
 
 /** Lo que se reserva. La duración decide cuántas medias horas ocupa. */
 export const servicios = [
+  { id: 'tricologia', nombre: 'Estudio de tricología', detalle: 'Miramos tu cuero cabelludo con microcámara y te decimos qué tratamiento necesitas', minutos: 60, euros: 40 },
   { id: 'corte', nombre: 'Corte y peinado', detalle: 'Lavado, corte y secado a tu forma', minutos: 60, euros: 32 },
   { id: 'corto', nombre: 'Corte corto', detalle: 'Nuca, patillas y textura. También con máquina', minutos: 30, euros: 18 },
   { id: 'raiz', nombre: 'Color de raíz', detalle: 'Tinte sin amoniaco y peinado', minutos: 90, euros: 45 },
@@ -92,7 +93,7 @@ export const apartados = [
       linea('titular', 'Tu frase', 'Corte, color y forma, con estilo.', { max: 50, obligatorio: true, ayuda: 'Es lo primero que se lee.' }),
       {
         id: 'sobre', tipo: 'parrafo', texto: 'Cómo trabajáis', max: 300,
-        inicial: 'Antes de coger las tijeras hablamos de cómo te peinas cada mañana. Trabajamos con cita, sin solapar clientas, y con color sin amoniaco.',
+        inicial: 'Somos especialistas en tricología: antes de coger las tijeras miramos cómo está tu cuero cabelludo y hablamos de cómo te peinas cada mañana. Trabajamos con cita y con color sin amoniaco.',
       },
     ],
   },
@@ -102,7 +103,7 @@ export const apartados = [
     campos: [
       linea('nombre', 'Nombre del salón', 'Susana Estilistas', { max: 40, obligatorio: true }),
       { id: 'telefono', tipo: 'telefono', texto: 'Teléfono', inicial: '600 000 010', obligatorio: true },
-      linea('direccion', 'Dirección', 'Calle de Sueca 21, Valencia', { max: 60, obligatorio: true }),
+      linea('direccion', 'Dirección', 'Terrassa, Barcelona', { max: 60, obligatorio: true }),
       siNo('whatsapp', 'Que me escriban por WhatsApp', true),
       linea('instagram', 'Tu Instagram', 'susanaestilistas', { max: 30, ayuda: 'Sin la @. Déjalo vacío si no tienes.' }),
     ],
