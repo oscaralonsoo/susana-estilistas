@@ -52,7 +52,7 @@ function pintarDatos() {
   }
   for (const e of todos('a[data-instagram]')) e.href = `https://www.instagram.com/${encodeURIComponent(f.instagram)}`;
   if (document.documentElement.hasAttribute('data-portada')) {
-    document.title = `${f.nombre}, peluquería`;
+    document.title = `${f.nombre}, peluquería y tricología`;
     pintarHorario();
   }
 }
