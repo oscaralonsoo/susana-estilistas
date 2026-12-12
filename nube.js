@@ -42,15 +42,15 @@ export function enviarSolicitud(id, { tipo, nombre, telefono, texto, precio, cit
     tipo: { stringValue: tipo },
     nombre: { stringValue: nombre },
     telefono: { stringValue: telefono },
-    texto: { stringValue: texto },
+    mensaje: { stringValue: texto },
     leido: { booleanValue: false },
   };
-  if (precio) fields.precio = { integerValue: String(precio) };
-  if (cita) fields.cita = { stringValue: cita };
-  if (duracion) fields.duracion = { integerValue: String(duracion) };
+  if (precio) fields.precioCentimos = { integerValue: String(precio) };
+  if (cita) fields.fechaCita = { stringValue: cita };
+  if (duracion) fields.duracionMinutos = { integerValue: String(duracion) };
   return escribir([{
-    update: { name: `${raiz}/negocios/${config.negocio}/solicitudes/${id}`, fields },
-    updateTransforms: [{ fieldPath: 'creado', setToServerValue: 'REQUEST_TIME' }],
+    update: { name: `${raiz}/negocios/${config.negocio}/peticiones/${id}`, fields },
+    updateTransforms: [{ fieldPath: 'fecha', setToServerValue: 'REQUEST_TIME' }],
     currentDocument: { exists: false },
   }]);
 }
