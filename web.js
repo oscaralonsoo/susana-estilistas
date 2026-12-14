@@ -219,8 +219,8 @@ function pintarHoras() {
   otraCita();
   const s = elegido();
   const caja = $('#horas');
-  if (!s) return caja.replaceChildren(crear('p', { className: 'vacio' }, 'Elige primero qué te hacemos.'));
-  if (!cita.dia) return caja.replaceChildren(crear('p', { className: 'vacio' }, 'No hay días con hueco en las próximas semanas. Llámanos.'));
+  if (!s) return caja.replaceChildren(crear('p', { className: 'vacio' }, 'Primero elige qué te hacemos.'));
+  if (!cita.dia) return caja.replaceChildren(crear('p', { className: 'vacio' }, 'No quedan huecos en las próximas semanas. Llámanos y lo miramos.'));
   const huecos = libres(new Date(`${cita.dia}T12:00`), s.minutos);
   if (!huecos.some((h) => h.cabe)) cita.hora = null;
   if (!huecos.some((h) => h.cabe && hora(h.m) === cita.hora)) cita.hora = null;
@@ -231,7 +231,7 @@ function pintarHoras() {
       if (!cabe) l.title = 'Ocupada';
       return l;
     })
-    : [crear('p', { className: 'vacio' }, 'Ese día ya está lleno para este servicio. Prueba otro día.')]));
+    : [crear('p', { className: 'vacio' }, 'Ese día ya está completo. Prueba con otro.')]));
   pintarResumen();
 }
 
@@ -305,7 +305,7 @@ function montarDatos(caja, form, { boton, nota, preparar, hecho, alterminar }) {
       campo('telefono', 'Tu móvil', { type: 'tel', autocomplete: 'tel', maxLength: 25 })),
     campo('texto', nota, { maxLength: 500, rows: 2 }),
     caja2, enviar, aviso,
-    crear('p', { className: 'legal' }, 'Usaremos tus datos solo para esto. ', crear('a', { href: 'privacidad.html' }, 'Privacidad')),
+    crear('p', { className: 'legal' }, 'Solo usamos tus datos para esto. ', crear('a', { href: 'privacidad.html' }, 'Privacidad')),
   );
 
   let ultimo = {};
@@ -338,7 +338,7 @@ function montarDatos(caja, form, { boton, nota, preparar, hecho, alterminar }) {
     } catch {
       enviar.disabled = false;
       enviar.textContent = textoBoton;
-      aviso.textContent = 'No se ha podido enviar. Prueba otra vez o llámanos.';
+      aviso.textContent = 'No se ha podido enviar. Vuelve a probar o llámanos.';
       aviso.hidden = false;
     }
   });
@@ -443,7 +443,7 @@ function montarPedido() {
   const form = $('#form-pedido');
   montarDatos(form, form, {
     boton: 'Reservar productos',
-    nota: '¿Cuándo pasarás a recogerlos? (opcional)',
+    nota: '¿Cuándo pasarás a por ellos? (opcional)',
     preparar: ({ nota, ...d }) => {
       const l = lineas();
       return {

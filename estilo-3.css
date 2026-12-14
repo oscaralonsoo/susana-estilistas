@@ -260,6 +260,8 @@ input:checked + .dia small { color: var(--gris-claro); }
 
 .trabajos { background: var(--negro); color: var(--papel); padding: clamp(4.5rem, 9vw, 7.5rem) 0 clamp(3.5rem, 6vw, 5rem); }
 .trabajos .cabeza { margin-bottom: 0; }
+.trabajos .cabeza p { color: var(--gris-claro); margin-top: 0.75rem; }
+.cabeza h2 + p { margin-top: 0.75rem; }
 .mas { font-size: 0.95rem; }
 .galeria {
   --borde: max(1.25rem, (100vw - var(--ancho)) / 2);

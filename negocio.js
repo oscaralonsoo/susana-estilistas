@@ -10,12 +10,12 @@ const precio = (id, grupo, texto, euros) => ({ id, tipo: 'precio', grupo, texto,
 
 /** Lo que se reserva. La duración decide cuántas medias horas ocupa. */
 export const servicios = [
-  { id: 'tricologia', nombre: 'Estudio de tricología', detalle: 'Miramos tu cuero cabelludo con microcámara y te decimos qué tratamiento necesitas', minutos: 60, euros: 40 },
-  { id: 'corte', nombre: 'Corte y peinado', detalle: 'Lavado, corte y secado a tu forma', minutos: 60, euros: 32 },
+  { id: 'tricologia', nombre: 'Estudio de tricología', detalle: 'Miramos tu cuero cabelludo con microcámara y te decimos qué le va bien', minutos: 60, euros: 40 },
+  { id: 'corte', nombre: 'Corte y peinado', detalle: 'Lavado, corte y secado a tu gusto', minutos: 60, euros: 32 },
   { id: 'corto', nombre: 'Corte corto', detalle: 'Nuca, patillas y textura. También con máquina', minutos: 30, euros: 18 },
   { id: 'raiz', nombre: 'Color de raíz', detalle: 'Tinte sin amoniaco y peinado', minutos: 90, euros: 45 },
   { id: 'mechas', nombre: 'Mechas o balayage', detalle: 'Aclarado a mano, matiz y peinado', minutos: 150, euros: 95 },
-  { id: 'evento', nombre: 'Recogido de evento', detalle: 'Prueba incluida si la reservas aparte', minutos: 60, euros: 45 },
+  { id: 'evento', nombre: 'Recogido de evento', detalle: 'Para bodas y celebraciones. La prueba se reserva aparte', minutos: 60, euros: 45 },
   { id: 'hidratacion', nombre: 'Ritual de hidratación', detalle: 'Diagnóstico, mascarilla y masaje', minutos: 30, euros: 24 },
 ];
 
@@ -32,7 +32,7 @@ export const trabajos = [
 export const productos = [
   { n: 1, nombre: 'Champú matizador violeta', uso: 'Quita el tono amarillo de rubios y canas', euros: 16.5 },
   { n: 2, nombre: 'Mascarilla reparadora', uso: 'Para pelo teñido o con mechas', euros: 22 },
-  { n: 3, nombre: 'Aceite de argán', uso: 'Unas gotas en medios y puntas', euros: 19.9 },
+  { n: 3, nombre: 'Aceite de argán', uso: 'Unas gotas en las puntas y brilla sin pesar', euros: 19.9 },
   { n: 4, nombre: 'Espuma de rizos', uso: 'Define sin dejar el pelo duro', euros: 14 },
   { n: 5, nombre: 'Protector de calor', uso: 'Antes del secador o la plancha', euros: 15.5 },
   { n: 6, nombre: 'Cepillo desenredante', uso: 'Para pelo mojado, sin tirones', euros: 12 },
@@ -90,10 +90,10 @@ export const apartados = [
     detalle: 'Tu frase y tu presentación',
     campos: [
       foto('salon', 'Foto del salón o de tu equipo'),
-      linea('titular', 'Tu frase', 'Corte, color y forma, con estilo.', { max: 50, obligatorio: true, ayuda: 'Es lo primero que se lee.' }),
+      linea('titular', 'Tu frase', 'Tu pelo, cuidado desde la raíz.', { max: 50, obligatorio: true, ayuda: 'Es lo primero que se lee.' }),
       {
         id: 'sobre', tipo: 'parrafo', texto: 'Cómo trabajáis', max: 300,
-        inicial: 'Somos especialistas en tricología: antes de coger las tijeras miramos cómo está tu cuero cabelludo y hablamos de cómo te peinas cada mañana. Trabajamos con cita y con color sin amoniaco.',
+        inicial: 'Antes de cortar, miramos cómo está tu cuero cabelludo y hablamos de cómo te peinas cada día. Así sales con un pelo que también te funciona en casa. Color sin amoniaco y siempre con cita.',
       },
     ],
   },

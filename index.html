@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Susana Quiñones, peluquería y tricología en Terrassa</title>
-  <meta name="description" content="Peluquería en Terrassa especialista en tricología. Corte, color, mechas y recogidos. Reserva tu hora en un minuto y aparta tus productos para recogerlos en el salón.">
+  <title>Susana Quiñones · Peluquería en Terrassa</title>
+  <meta name="description" content="Peluquería en Terrassa. Corte, color, mechas y cuidado del cuero cabelludo. Reserva tu hora en un minuto.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="icono.svg" type="image/svg+xml">
   <link rel="preload" href="fuentes/bodoni-it.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="fuentes/figtree.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="estilo-2.css">
-  <script type="module" src="web.js?v=2"></script>
+  <link rel="stylesheet" href="estilo-3.css">
+  <script type="module" src="web.js?v=3"></script>
 </head>
 <body>
   <a class="saltar" href="#reservar">Ir a reservar</a>
@@ -21,8 +21,8 @@
   <header class="cabecera">
     <a class="marca" href="./" data-dato="nombre">Susana Quiñones</a>
     <nav class="menu" aria-label="Principal">
-      <a href="#productos-t">Productos</a>
       <a href="#trabajos">Trabajos</a>
+      <a href="#productos-t">Productos</a>
       <a href="#contacto">Contacto</a>
     </nav>
     <a class="boton" href="#reservar">Reservar hora</a>
@@ -39,25 +39,10 @@
         <p class="portada-nombre" aria-hidden="true" data-dato="nombre">Susana Quiñones</p>
         <div class="portada-pie">
           <div>
-            <h1 id="t-portada" data-dato="titular">Corte, color y forma, con estilo.</h1>
-            <p class="entrada" data-dato="sobre">Somos especialistas en tricología: antes de coger las tijeras miramos cómo está tu cuero cabelludo y hablamos de cómo te peinas cada mañana. Trabajamos con cita y con color sin amoniaco.</p>
+            <h1 id="t-portada" data-dato="titular">Tu pelo, cuidado desde la raíz.</h1>
+            <p class="entrada" data-dato="sobre">Antes de cortar, miramos cómo está tu cuero cabelludo y hablamos de cómo te peinas cada día. Así sales con un pelo que también te funciona en casa. Color sin amoniaco y siempre con cita.</p>
           </div>
           <a class="boton claro" href="#reservar">Reservar hora</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="tienda" id="tienda" aria-labelledby="productos-t">
-      <div class="ancho">
-        <div class="cabeza">
-          <h2 id="productos-t">Productos</h2>
-          <p>Lo que usamos en el salón. Lo apartas aquí y lo pagas al recogerlo.</p>
-        </div>
-        <ul id="productos" class="productos"></ul>
-        <div id="cesta" class="cesta" hidden>
-          <p class="cesta-total" aria-live="polite"><span id="cesta-cuenta"></span><b id="cesta-euros"></b></p>
-          <button type="button" class="boton" id="cesta-seguir">Apartar para recoger</button>
-          <form id="form-pedido" class="datos" novalidate hidden></form>
         </div>
       </div>
     </section>
@@ -66,7 +51,7 @@
       <div class="ancho reserva-dentro">
         <div class="reserva-cabeza">
           <h2 id="t-reserva">Reserva tu hora</h2>
-          <p>Elige el servicio, el día y la hora. Te confirmamos por WhatsApp.</p>
+          <p>Elige qué te hacemos, el día y la hora. Te lo confirmamos por WhatsApp.</p>
           <p class="horario" data-horario>De martes a sábado, de 10:00 a 20:00</p>
         </div>
         <div>
@@ -88,17 +73,34 @@
               <div id="datos-cita" class="datos"></div>
             </fieldset>
           </form>
-          <p id="sin-reservas" class="nota" hidden>Ahora mismo no podemos enseñarte las horas libres. Llámanos al <a data-llamar data-dato="telefono" href="tel:+34600000010">600 000 010</a> y te buscamos una.</p>
+          <p id="sin-reservas" class="nota" hidden>Ahora no podemos enseñarte las horas libres. Llámanos al <a data-llamar data-dato="telefono" href="tel:+34600000010">600 000 010</a> y te buscamos un hueco.</p>
         </div>
       </div>
     </section>
 
     <section class="trabajos" id="trabajos" aria-labelledby="t-trabajos">
       <div class="ancho cabeza">
-        <h2 id="t-trabajos">Trabajos</h2>
-        <p class="mas" data-opcional><a data-instagram href="https://www.instagram.com/susanaestilistas">Más en Instagram, @<span data-dato="instagram">susanaestilistas</span></a></p>
+        <div>
+          <h2 id="t-trabajos">Trabajos</h2>
+          <p>Clientas que han pasado por el salón estas semanas.</p>
+        </div>
+        <p class="mas" data-opcional><a data-instagram href="https://www.instagram.com/susanaestilistas">Más en Instagram: @<span data-dato="instagram">susanaestilistas</span></a></p>
       </div>
       <ul id="galeria" class="galeria" tabindex="0" aria-label="Trabajos recientes. Desliza para ver más."></ul>
+    </section>
+    <section class="tienda" id="tienda" aria-labelledby="productos-t">
+      <div class="ancho">
+        <div class="cabeza">
+          <h2 id="productos-t">Productos</h2>
+          <p>Los mismos que usamos en el salón. Apártalos aquí y te los llevas cuando vengas.</p>
+        </div>
+        <ul id="productos" class="productos"></ul>
+        <div id="cesta" class="cesta" hidden>
+          <p class="cesta-total" aria-live="polite"><span id="cesta-cuenta"></span><b id="cesta-euros"></b></p>
+          <button type="button" class="boton" id="cesta-seguir">Apartar para recoger</button>
+          <form id="form-pedido" class="datos" novalidate hidden></form>
+        </div>
+      </div>
     </section>
   </main>
 
