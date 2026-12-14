@@ -67,14 +67,14 @@ img { display: block; max-width: 100%; }
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
   min-height: 3rem; padding: 0.75rem 1.5rem; border: 1px solid var(--negro); border-radius: 0;
   background: var(--negro); color: var(--papel); font: 500 0.95rem/1.2 'Figtree', sans-serif;
-  text-decoration: none; cursor: pointer; transition: background 0.2s, color 0.2s;
+  text-decoration: none; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
-.boton:hover { background: var(--papel); color: var(--negro); }
+.boton:hover { background: #3d3b39; border-color: #3d3b39; }
 .boton:disabled { background: var(--linea); border-color: var(--linea); color: var(--gris); cursor: not-allowed; }
 .boton.claro { background: var(--papel); color: var(--negro); border-color: var(--papel); }
 .boton.claro:hover { background: transparent; color: var(--papel); }
-.boton.suave { background: transparent; color: var(--negro); }
-.boton.suave:hover { background: var(--negro); color: var(--papel); }
+.boton.suave { background: var(--papel); color: var(--negro); border-color: var(--gris-claro); }
+.boton.suave:hover { background: var(--niebla); border-color: var(--negro); }
 
 /* --- Aviso y cabecera --- */
 
