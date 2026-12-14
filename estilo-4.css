@@ -1,6 +1,6 @@
 /* Susana Quiñones. Blanco de salón, negro y un rosa empolvado. El nombre en
    Bodoni cursiva, todo lo demás en Figtree pequeña. Lo único llamativo es la
-   portada a sangre con el nombre enorme encima; el resto, quieto. */
+   portada: el nombre apilado y enorme junto a la foto; el resto, quieto. */
 
 @font-face {
   font-family: 'Bodoni Moda';
@@ -27,6 +27,7 @@
   --papel: #fff;
   --galeria: #ecebe9;
   --rosa: #ecd5d0;
+  --rosa-claro: #f7ebe7;
   --rosa-hondo: #b98377;
   --gris: #5f5a58;
   --gris-claro: #b3adab;
@@ -96,31 +97,44 @@ img { display: block; max-width: 100%; }
   .marca { font-size: 1.35rem; }
 }
 
-/* --- Portada: la foto a sangre y el nombre encima, enorme --- */
+/* --- Portada: el nombre apilado sobre rosa, la foto a su lado a toda altura --- */
 
-.portada { position: relative; min-height: min(92vh, 56rem); display: grid; color: var(--papel); overflow: hidden; background: var(--rosa); }
-.portada-fondo { position: absolute; inset: 0; margin: 0; }
-.portada-fondo img { width: 100%; height: 100%; object-fit: cover; }
-.portada-fondo::after {
-  content: ''; position: absolute; inset: 0;
-  background: linear-gradient(to top, rgb(0 0 0 / 0.55), rgb(0 0 0 / 0.08) 55%, transparent);
+.portada {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  min-height: min(calc(100svh - 4.2rem), 58rem); background: var(--rosa);
 }
-.con-foto .melena { display: none; }
 .portada-texto {
-  position: relative; align-self: end; display: grid; gap: 2rem;
-  padding: 0 clamp(1.25rem, 3vw, 2.5rem) clamp(1.75rem, 4vw, 3rem);
+  display: flex; flex-direction: column; justify-content: space-between; gap: 3rem;
+  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 4rem) clamp(2rem, 4vw, 3rem);
 }
+/* Cada palabra del nombre en su línea: el nombre es la portada. */
 .portada-nombre {
-  font-family: var(--serif); font-style: italic; font-weight: 400; line-height: 0.85;
-  font-size: clamp(4rem, 13.5vw, 13rem); letter-spacing: -0.03em; white-space: nowrap;
+  width: min-content; font-family: var(--serif); font-style: italic; font-weight: 400;
+  font-size: clamp(4.5rem, 9.5vw, 10rem); line-height: 0.86; letter-spacing: -0.035em;
 }
-.portada-pie { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; }
-.portada h1 { font-family: 'Figtree', sans-serif; font-style: normal; font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
-.portada .entrada { margin-top: 0.5rem; max-width: 34rem; color: rgb(255 255 255 / 0.88); }
-@media (max-width: 40rem) {
-  .portada { min-height: 82vh; }
-  .portada-nombre { white-space: normal; line-height: 0.95; font-size: clamp(3.5rem, 19vw, 6rem); }
-  .portada-pie .boton { width: 100%; }
+.portada h1 { font-family: 'Figtree', sans-serif; font-style: normal; font-size: 1.375rem; font-weight: 600; line-height: 1.3; }
+.portada .entrada { margin-top: 0.6rem; max-width: 30rem; color: #4d4442; }
+.portada-botones { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+.portada-datos {
+  display: flex; flex-wrap: wrap; gap: 0.35rem 2rem; margin-top: 2.25rem; padding-top: 1rem;
+  border-top: 1px solid rgb(0 0 0 / 0.18); font-size: 0.9rem; color: #4d4442;
+}
+.portada-datos a { text-decoration: none; }
+.portada-datos a:hover { text-decoration: underline; }
+.portada-foto { position: relative; margin: 0; overflow: hidden; background: var(--galeria); }
+.portada-foto img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 38% center;
+  animation: abrir 1.3s cubic-bezier(.2, .7, .2, 1) both;
+}
+/* El único movimiento: la foto se descubre de abajo arriba al entrar. */
+@keyframes abrir { from { clip-path: inset(100% 0 0 0); scale: 1.06; } }
+.con-foto .melena { display: none; }
+@media (max-width: 52rem) {
+  .portada { grid-template-columns: 1fr; min-height: 0; }
+  .portada-foto { order: -1; height: 58svh; }
+  .portada-texto { gap: 2rem; }
+  .portada-nombre { font-size: clamp(3.75rem, 19vw, 6.5rem); }
+  .portada-botones .boton { flex: 1 1 10rem; }
 }
 
 /* El pelo dibujado, cuando aún no hay foto. */
@@ -190,7 +204,7 @@ img { display: block; max-width: 100%; }
 
 /* --- Reservar: el título a un lado, los pasos al otro --- */
 
-.reserva { padding: clamp(4.5rem, 9vw, 7.5rem) 0; background: var(--rosa); }
+.reserva { padding: clamp(4.5rem, 9vw, 7.5rem) 0; background: var(--rosa-claro); }
 .reserva-dentro { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 3rem clamp(3rem, 7vw, 7rem); align-items: start; }
 .reserva-cabeza { position: sticky; top: 6rem; display: grid; gap: 1.25rem; }
 .reserva-cabeza p { max-width: 24rem; }
