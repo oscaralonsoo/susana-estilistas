@@ -91,7 +91,7 @@ async function ponerFoto(id) {
 // --- Pelo dibujado: trazos que caen como un mechón, para cuando no hay foto ---
 
 const paletas = {
-  rubio: ['#fbf4e2', '#efe0bb', '#dcc293', '#bd9a64', '#cbbce8'],
+  rubio: ['#fff7f2', '#f6e2d6', '#e8c6b4', '#cfa08a', '#a87567'],
   lila: ['#f3eefc', '#d3c2f3', '#a689e4', '#7449d6', '#4a2a9a'],
   castano: ['#d9bc9b', '#ad8b69', '#83624a', '#58402f', '#3a251a'],
   cobre: ['#f5c29c', '#e09663', '#c47447', '#a1552d', '#70341a'],

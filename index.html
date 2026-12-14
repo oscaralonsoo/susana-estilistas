@@ -3,174 +3,121 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Susana Estilistas, peluquería y tricología en Terrassa</title>
-  <meta name="description" content="Peluquería en Terrassa especialista en tricología. Estudio del cuero cabelludo, corte, color, mechas y recogidos. Reserva tu hora en un minuto y recoge tus productos en el salón.">
-  <meta name="theme-color" content="#000000">
+  <title>Susana Quiñones, peluquería y tricología en Terrassa</title>
+  <meta name="description" content="Peluquería en Terrassa especialista en tricología. Corte, color, mechas y recogidos. Reserva tu hora en un minuto y aparta tus productos para recogerlos en el salón.">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="icono.svg" type="image/svg+xml">
-  <link rel="preload" href="fuentes/bodoni.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="fuentes/bodoni-it.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="fuentes/figtree.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="estilo.css">
-  <script type="module" src="web.js"></script>
+  <link rel="stylesheet" href="estilo-2.css">
+  <script type="module" src="web.js?v=2"></script>
 </head>
 <body>
   <a class="saltar" href="#reservar">Ir a reservar</a>
 
-  <!-- El aviso de la app, en una cinta que pasa. Solo sale si hay aviso. -->
-  <div class="aviso" data-opcional hidden>
-    <p class="cinta"><span data-dato="aviso"></span><span data-dato="aviso" aria-hidden="true"></span><span data-dato="aviso" aria-hidden="true"></span><span data-dato="aviso" aria-hidden="true"></span><span data-dato="aviso" aria-hidden="true"></span><span data-dato="aviso" aria-hidden="true"></span><span data-dato="aviso" aria-hidden="true"></span><span data-dato="aviso" aria-hidden="true"></span></p>
-  </div>
+  <!-- El aviso de la app. Solo sale si hay aviso. -->
+  <p class="aviso" data-opcional hidden><span data-dato="aviso"></span></p>
 
-  <header class="cabecera oscura">
+  <header class="cabecera">
+    <a class="marca" href="./" data-dato="nombre">Susana Quiñones</a>
     <nav class="menu" aria-label="Principal">
-      <a href="#servicios">Servicios</a>
+      <a href="#productos-t">Productos</a>
       <a href="#trabajos">Trabajos</a>
-      <a href="#tienda">Tienda</a>
+      <a href="#contacto">Contacto</a>
     </nav>
-    <a class="marca" href="./"><span data-dato="nombre">Susana Estilistas</span><small>Peluquería y tricología</small></a>
-    <nav class="menu fin" aria-label="Reservas y contacto">
-      <a href="#salon">Dónde estamos</a>
-      <a class="pastilla" href="#reservar">Reservar</a>
-    </nav>
+    <a class="boton" href="#reservar">Reservar hora</a>
   </header>
 
   <main>
     <section class="portada" aria-labelledby="t-portada">
-      <div class="portada-texto">
-        <h1 id="t-portada" data-dato="titular">Corte, color y forma, con estilo.</h1>
-        <p class="entrada" data-dato="sobre">Somos especialistas en tricología: antes de coger las tijeras miramos cómo está tu cuero cabelludo y hablamos de cómo te peinas cada mañana. Trabajamos con cita y con color sin amoniaco.</p>
-        <div class="acciones">
-          <a class="boton claro" href="#reservar">Reservar hora</a>
-          <a class="boton linea" href="#servicios">Ver servicios y precios</a>
-        </div>
-      </div>
-      <figure class="portada-arte">
-        <img data-foto="salon" alt="El salón" hidden>
-        <!-- Sin foto: un mechón dibujado con trazos, como pelo. -->
-        <svg class="melena" data-melena="rubio" viewBox="0 0 600 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+      <figure class="portada-fondo">
+        <img data-foto="salon" alt="" hidden>
+        <!-- Sin foto: pelo dibujado a trazos, en rubio rosado. -->
+        <svg class="melena" data-melena="rubio" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
       </figure>
-    </section>
-
-    <section class="servicios-intro" id="servicios" aria-labelledby="t-servicios">
-      <div class="ancho">
-        <h2 id="t-servicios">Lo que hacemos</h2>
-        <p class="sub">Precios con IVA. Elige uno y te llevamos a reservarlo.</p>
-        <ul class="tipos">
-          <li data-tipo="tricologia hidratacion">
-            <svg class="melena" data-melena="lila" viewBox="0 0 400 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
-            <div class="tipo-texto">
-              <h3>Cuero cabelludo</h3>
-              <p class="cuales"></p>
-              <p class="desde"></p>
-              <a class="boton claro" href="#reservar">Reservar</a>
-            </div>
-          </li>
-          <li data-tipo="corte corto evento">
-            <svg class="melena" data-melena="castano" viewBox="0 0 400 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
-            <div class="tipo-texto">
-              <h3>Corte y peinado</h3>
-              <p class="cuales"></p>
-              <p class="desde"></p>
-              <a class="boton claro" href="#reservar">Reservar</a>
-            </div>
-          </li>
-          <li data-tipo="raiz mechas">
-            <svg class="melena" data-melena="cobre" viewBox="0 0 400 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
-            <div class="tipo-texto">
-              <h3>Color y mechas</h3>
-              <p class="cuales"></p>
-              <p class="desde"></p>
-              <a class="boton claro" href="#reservar">Reservar</a>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="reserva" id="reservar" aria-labelledby="t-reserva">
-      <div class="ancho">
-        <div class="reserva-cabeza">
-          <h2 id="t-reserva">Reserva tu hora</h2>
-          <p class="nota">Eliges, te confirmamos por WhatsApp y listo. Si no puedes venir, avísanos.</p>
-        </div>
-        <form id="form-cita" class="pasos" novalidate>
-          <fieldset class="paso">
-            <legend><span class="num">1</span> Qué te hacemos</legend>
-            <div id="servicios-lista" class="servicios"></div>
-          </fieldset>
-          <div class="lado">
-          <fieldset class="paso">
-            <legend><span class="num">2</span> Qué día</legend>
-            <div id="dias" class="dias"></div>
-          </fieldset>
-          <fieldset class="paso">
-            <legend><span class="num">3</span> A qué hora</legend>
-            <div id="horas" class="horas" aria-live="polite"></div>
-          </fieldset>
-          <fieldset class="paso" id="paso-datos">
-            <legend><span class="num">4</span> Tus datos</legend>
-            <div id="datos-cita" class="datos"></div>
-          </fieldset>
+      <div class="portada-texto">
+        <p class="portada-nombre" aria-hidden="true" data-dato="nombre">Susana Quiñones</p>
+        <div class="portada-pie">
+          <div>
+            <h1 id="t-portada" data-dato="titular">Corte, color y forma, con estilo.</h1>
+            <p class="entrada" data-dato="sobre">Somos especialistas en tricología: antes de coger las tijeras miramos cómo está tu cuero cabelludo y hablamos de cómo te peinas cada mañana. Trabajamos con cita y con color sin amoniaco.</p>
           </div>
-        </form>
-        <p id="sin-reservas" class="nota" hidden>Ahora mismo no podemos enseñarte las horas libres. Llámanos al <a data-llamar data-dato="telefono" href="tel:+34600000010">600 000 010</a> y te buscamos una.</p>
+          <a class="boton claro" href="#reservar">Reservar hora</a>
+        </div>
       </div>
     </section>
 
-    <section class="trabajos" id="trabajos" aria-labelledby="t-trabajos">
-      <div class="ancho trabajos-cabeza">
-        <h2 id="t-trabajos">Trabajos recientes</h2>
-        <p class="mas" data-opcional><a data-instagram href="https://www.instagram.com/susanaestilistas">Más en Instagram, <span>@</span><span data-dato="instagram">susanaestilistas</span></a></p>
-      </div>
-      <ul id="galeria" class="galeria" tabindex="0" aria-label="Trabajos recientes. Desliza para ver más."></ul>
-    </section>
-
-    <section class="tienda" id="tienda" aria-labelledby="t-tienda">
+    <section class="tienda" id="tienda" aria-labelledby="productos-t">
       <div class="ancho">
-        <div class="tienda-cabeza">
-          <h2 id="t-tienda">Para casa</h2>
-          <p>Lo que usamos en el salón. Lo reservas aquí, lo apartamos y lo pagas al recogerlo.</p>
+        <div class="cabeza">
+          <h2 id="productos-t">Productos</h2>
+          <p>Lo que usamos en el salón. Lo apartas aquí y lo pagas al recogerlo.</p>
         </div>
         <ul id="productos" class="productos"></ul>
         <div id="cesta" class="cesta" hidden>
           <p class="cesta-total" aria-live="polite"><span id="cesta-cuenta"></span><b id="cesta-euros"></b></p>
-          <button type="button" class="boton" id="cesta-seguir">Reservar para recoger</button>
+          <button type="button" class="boton" id="cesta-seguir">Apartar para recoger</button>
           <form id="form-pedido" class="datos" novalidate hidden></form>
         </div>
       </div>
     </section>
 
-    <section class="salon" id="salon" aria-labelledby="t-salon">
-      <div class="ancho salon-dentro">
-        <p class="sello" aria-hidden="true" data-iniciales>SE</p>
+    <section class="reserva" id="reservar" aria-labelledby="t-reserva">
+      <div class="ancho reserva-dentro">
+        <div class="reserva-cabeza">
+          <h2 id="t-reserva">Reserva tu hora</h2>
+          <p>Elige el servicio, el día y la hora. Te confirmamos por WhatsApp.</p>
+          <p class="horario" data-horario>De martes a sábado, de 10:00 a 20:00</p>
+        </div>
         <div>
-          <h2 id="t-salon">Dónde estamos</h2>
-          <p class="direccion"><a data-mapa href="https://www.google.com/maps/search/?api=1&query=Terrassa+Barcelona" data-dato="direccion">Terrassa, Barcelona</a></p>
-          <p data-horario>De martes a sábado, de 10:00 a 20:00</p>
-          <div class="acciones">
-            <a class="boton claro" data-llamar href="tel:+34600000010">Llamar</a>
-            <a class="boton linea" data-whatsapp href="https://wa.me/34600000010">WhatsApp</a>
-          </div>
+          <form id="form-cita" class="pasos" novalidate>
+            <fieldset class="paso">
+              <legend>Servicio</legend>
+              <div id="servicios-lista" class="servicios"></div>
+            </fieldset>
+            <fieldset class="paso">
+              <legend>Día</legend>
+              <div id="dias" class="dias"></div>
+            </fieldset>
+            <fieldset class="paso">
+              <legend>Hora</legend>
+              <div id="horas" class="horas" aria-live="polite"></div>
+            </fieldset>
+            <fieldset class="paso" id="paso-datos">
+              <legend>Tus datos</legend>
+              <div id="datos-cita" class="datos"></div>
+            </fieldset>
+          </form>
+          <p id="sin-reservas" class="nota" hidden>Ahora mismo no podemos enseñarte las horas libres. Llámanos al <a data-llamar data-dato="telefono" href="tel:+34600000010">600 000 010</a> y te buscamos una.</p>
         </div>
       </div>
     </section>
+
+    <section class="trabajos" id="trabajos" aria-labelledby="t-trabajos">
+      <div class="ancho cabeza">
+        <h2 id="t-trabajos">Trabajos</h2>
+        <p class="mas" data-opcional><a data-instagram href="https://www.instagram.com/susanaestilistas">Más en Instagram, @<span data-dato="instagram">susanaestilistas</span></a></p>
+      </div>
+      <ul id="galeria" class="galeria" tabindex="0" aria-label="Trabajos recientes. Desliza para ver más."></ul>
+    </section>
   </main>
 
-  <footer class="pie">
+  <footer class="pie" id="contacto">
     <div class="ancho pie-dentro">
-      <nav aria-label="Secciones">
-        <a href="#servicios">Servicios</a>
-        <a href="#reservar">Reservar</a>
-        <a href="#trabajos">Trabajos</a>
-        <a href="#tienda">Tienda</a>
-      </nav>
-      <p class="sello" aria-hidden="true" data-iniciales>SE</p>
-      <div class="pie-datos">
-        <p data-dato="nombre">Susana Estilistas</p>
+      <p class="pie-nombre" data-dato="nombre">Susana Quiñones</p>
+      <div>
+        <h2>Dónde estamos</h2>
+        <p><a data-mapa href="https://www.google.com/maps/search/?api=1&query=Terrassa+Barcelona" data-dato="direccion">Terrassa, Barcelona</a></p>
         <p data-horario>De martes a sábado, de 10:00 a 20:00</p>
+      </div>
+      <div>
+        <h2>Contacto</h2>
         <p><a data-llamar href="tel:+34600000010" data-dato="telefono">600 000 010</a></p>
+        <p><a data-whatsapp href="https://wa.me/34600000010">WhatsApp</a></p>
+        <p data-opcional><a data-instagram href="https://www.instagram.com/susanaestilistas">Instagram</a><span data-dato="instagram" hidden></span></p>
       </div>
     </div>
-    <p class="ancho pie-legal"><a href="privacidad.html">Privacidad</a> <a href="aviso-legal.html">Aviso legal</a></p>
+    <p class="ancho pie-legal"><a href="privacidad.html">Privacidad</a><a href="aviso-legal.html">Aviso legal</a></p>
   </footer>
 </body>
 </html>

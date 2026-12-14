@@ -101,7 +101,7 @@ export const apartados = [
     titulo: 'Contacto',
     detalle: 'Nombre, teléfono y dirección',
     campos: [
-      linea('nombre', 'Nombre del salón', 'Susana Estilistas', { max: 40, obligatorio: true }),
+      linea('nombre', 'Nombre del salón', 'Susana Quiñones', { max: 40, obligatorio: true }),
       { id: 'telefono', tipo: 'telefono', texto: 'Teléfono', inicial: '600 000 010', obligatorio: true },
       linea('direccion', 'Dirección', 'Terrassa, Barcelona', { max: 60, obligatorio: true }),
       siNo('whatsapp', 'Que me escriban por WhatsApp', true),
