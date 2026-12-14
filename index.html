@@ -10,7 +10,8 @@
   <link rel="preload" href="fuentes/bodoni-it.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="fuentes/figtree.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="estilo-3.css">
-  <script type="module" src="web.js?v=3"></script>
+  <link rel="preload" href="fotos/portada.jpg" as="image">
+  <script type="module" src="web.js?v=4"></script>
 </head>
 <body>
   <a class="saltar" href="#reservar">Ir a reservar</a>
@@ -30,8 +31,8 @@
 
   <main>
     <section class="portada" aria-labelledby="t-portada">
-      <figure class="portada-fondo">
-        <img data-foto="salon" alt="" hidden>
+      <figure class="portada-fondo con-foto">
+        <img data-foto="salon" src="fotos/portada.jpg" alt="" fetchpriority="high">
         <!-- Sin foto: pelo dibujado a trazos, en rubio rosado. -->
         <svg class="melena" data-melena="rubio" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
       </figure>

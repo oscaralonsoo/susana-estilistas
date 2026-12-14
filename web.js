@@ -137,7 +137,8 @@ todos('svg[data-melena]').forEach((svg, i) => dibujarMelena(svg, paletas[svg.dat
 function pintarGaleria() {
   $('#galeria').replaceChildren(...trabajos.map((t) => {
     const texto = f[`trabajo${t.n}.texto`];
-    const img = crear('img', { alt: texto, hidden: true, loading: 'lazy' });
+    // Foto libre de ejemplo hasta que el salón suba la suya desde la app.
+    const img = crear('img', { alt: texto, src: `fotos/trabajo${t.n}.jpg`, loading: 'lazy' });
     img.dataset.foto = `trabajo${t.n}`;
     const dibujo = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     dibujo.setAttribute('viewBox', '0 0 300 400');
@@ -145,7 +146,7 @@ function pintarGaleria() {
     dibujo.setAttribute('aria-hidden', 'true');
     dibujo.classList.add('melena');
     dibujarMelena(dibujo, entre([t.tono[1], t.tono[0]]), t.n);
-    const li = crear('li', { style: `--de:${t.tono[1]};--a:${t.tono[0]}` }, crear('figure', {},
+    const li = crear('li', { className: 'con-foto', style: `--de:${t.tono[1]};--a:${t.tono[0]}` }, crear('figure', {},
       crear('div', { className: 'mechon' }, dibujo, img), crear('figcaption', {}, texto)));
     li.hidden = !texto && !f[`trabajo${t.n}`];
     return li;
