@@ -1,6 +1,6 @@
-/* Susana Quiñones. Blanco de salón, negro y un rosa empolvado. El nombre en
-   Bodoni cursiva, todo lo demás en Figtree pequeña. Lo único llamativo es la
-   portada: el nombre apilado y enorme junto a la foto; el resto, quieto. */
+/* Susana Quiñones. Blanco, negro y grises de piedra fríos. El nombre en Bodoni
+   cursiva, todo lo demás en Figtree pequeña. Lo único llamativo es la portada:
+   el nombre partido abraza la foto; el resto, quieto. */
 
 @font-face {
   font-family: 'Bodoni Moda';
@@ -26,9 +26,8 @@
   --negro: #000;
   --papel: #fff;
   --galeria: #ecebe9;
-  --rosa: #ecd5d0;
-  --rosa-claro: #f7ebe7;
-  --rosa-hondo: #b98377;
+  --piedra: #dfdedb;
+  --niebla: #f1f1ef;
   --gris: #5f5a58;
   --gris-claro: #b3adab;
   --linea: #dedad7;
@@ -97,44 +96,38 @@ img { display: block; max-width: 100%; }
   .marca { font-size: 1.35rem; }
 }
 
-/* --- Portada: el nombre apilado sobre rosa, la foto a su lado a toda altura --- */
+/* --- Portada: el nombre partido en dos abraza la foto, todo centrado --- */
 
-.portada {
-  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  min-height: min(calc(100svh - 4.2rem), 58rem); background: var(--rosa);
+.portada { padding: clamp(2.5rem, 6vw, 4.5rem) 1.25rem clamp(3.5rem, 7vw, 5.5rem); text-align: center; }
+.escena { display: grid; width: min(100%, 46rem); margin-inline: auto; }
+.nombre-a, .nombre-b {
+  position: relative; z-index: 1; font-family: var(--serif); font-style: italic; font-weight: 400;
+  font-size: clamp(3.75rem, 10.5vw, 9.5rem); line-height: 0.9; letter-spacing: -0.035em; white-space: nowrap;
 }
-.portada-texto {
-  display: flex; flex-direction: column; justify-content: space-between; gap: 3rem;
-  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 4rem) clamp(2rem, 4vw, 3rem);
+/* Cada mitad pisa el borde de la foto: arriba a la izquierda, abajo a la derecha. */
+.nombre-a { justify-self: start; margin-bottom: -0.42em; }
+.nombre-b { justify-self: end; margin-top: -0.4em; }
+.portada-foto {
+  position: relative; justify-self: center; width: min(78%, 29rem); aspect-ratio: 4 / 3;
+  margin: 0; overflow: hidden; background: var(--galeria);
 }
-/* Cada palabra del nombre en su línea: el nombre es la portada. */
-.portada-nombre {
-  width: min-content; font-family: var(--serif); font-style: italic; font-weight: 400;
-  font-size: clamp(4.5rem, 9.5vw, 10rem); line-height: 0.86; letter-spacing: -0.035em;
-}
-.portada h1 { font-family: 'Figtree', sans-serif; font-style: normal; font-size: 1.375rem; font-weight: 600; line-height: 1.3; }
-.portada .entrada { margin-top: 0.6rem; max-width: 30rem; color: #4d4442; }
-.portada-botones { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
-.portada-datos {
-  display: flex; flex-wrap: wrap; gap: 0.35rem 2rem; margin-top: 2.25rem; padding-top: 1rem;
-  border-top: 1px solid rgb(0 0 0 / 0.18); font-size: 0.9rem; color: #4d4442;
-}
-.portada-datos a { text-decoration: none; }
-.portada-datos a:hover { text-decoration: underline; }
-.portada-foto { position: relative; margin: 0; overflow: hidden; background: var(--galeria); }
 .portada-foto img {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 38% center;
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% center;
   animation: abrir 1.3s cubic-bezier(.2, .7, .2, 1) both;
 }
 /* El único movimiento: la foto se descubre de abajo arriba al entrar. */
 @keyframes abrir { from { clip-path: inset(100% 0 0 0); scale: 1.06; } }
 .con-foto .melena { display: none; }
-@media (max-width: 52rem) {
-  .portada { grid-template-columns: 1fr; min-height: 0; }
-  .portada-foto { order: -1; height: 58svh; }
-  .portada-texto { gap: 2rem; }
-  .portada-nombre { font-size: clamp(3.75rem, 19vw, 6.5rem); }
-  .portada-botones .boton { flex: 1 1 10rem; }
+.portada-texto { max-width: 34rem; margin: clamp(2rem, 4vw, 3rem) auto 0; }
+.portada h1 { font-family: 'Figtree', sans-serif; font-style: normal; font-size: 1.375rem; font-weight: 600; line-height: 1.3; }
+.portada .entrada { margin-top: 0.6rem; color: var(--gris); }
+.portada-botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 1.75rem; }
+.portada-datos { margin-top: 1.5rem; font-size: 0.9rem; color: var(--gris); }
+.portada-datos a { text-decoration: none; }
+.portada-datos a:hover { text-decoration: underline; }
+@media (max-width: 40rem) {
+  .portada-foto { width: 86%; aspect-ratio: 4 / 5; }
+  .portada-botones .boton { flex: 1 1 9rem; }
 }
 
 /* El pelo dibujado, cuando aún no hay foto. */
@@ -196,6 +189,10 @@ img { display: block; max-width: 100%; }
 .cesta-total b { font-family: var(--serif); font-style: italic; font-size: 1.75rem; font-weight: 400; }
 .cesta .boton { background: var(--papel); color: var(--negro); border-color: var(--papel); }
 .cesta .boton:hover { background: transparent; color: var(--papel); }
+.cesta-botones { display: flex; flex-wrap: wrap; justify-content: end; gap: 0.75rem; }
+.cesta .boton.suave { background: transparent; color: var(--papel); border-color: rgb(255 255 255 / 0.5); }
+.cesta .boton.suave:hover { border-color: var(--papel); }
+@media (max-width: 34rem) { .cesta { grid-template-columns: 1fr; } .cesta-botones .boton { flex: 1 1 8rem; } }
 .cesta form, .cesta .hecho { grid-column: 1 / -1; }
 .cesta .hecho { margin: 0; }
 .cesta .datos input, .cesta .datos textarea { border-color: var(--papel); }
@@ -204,7 +201,7 @@ img { display: block; max-width: 100%; }
 
 /* --- Reservar: el título a un lado, los pasos al otro --- */
 
-.reserva { padding: clamp(4.5rem, 9vw, 7.5rem) 0; background: var(--rosa-claro); }
+.reserva { padding: clamp(4.5rem, 9vw, 7.5rem) 0; background: var(--niebla); }
 .reserva-dentro { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 3rem clamp(3rem, 7vw, 7rem); align-items: start; }
 .reserva-cabeza { position: sticky; top: 6rem; display: grid; gap: 1.25rem; }
 .reserva-cabeza p { max-width: 24rem; }
@@ -273,23 +270,20 @@ input:checked + .dia small { color: var(--gris-claro); }
 /* --- Trabajos: una franja negra que se desliza --- */
 
 .trabajos { background: var(--negro); color: var(--papel); padding: clamp(4.5rem, 9vw, 7.5rem) 0 clamp(3.5rem, 6vw, 5rem); }
-.trabajos .cabeza { margin-bottom: 0; }
-.trabajos .cabeza p { color: var(--gris-claro); margin-top: 0.75rem; }
+.trabajos .cabeza { display: grid; justify-content: center; justify-items: center; text-align: center; gap: 0.75rem; margin-bottom: 0; }
+.trabajos .cabeza p { color: var(--gris-claro); max-width: none; }
 .cabeza h2 + p { margin-top: 0.75rem; }
+.trabajos .cabeza h2 + p { margin-top: 0; }
 .mas { font-size: 0.95rem; }
 .galeria {
-  --borde: max(1.25rem, (100vw - var(--ancho)) / 2);
-  list-style: none; margin: 2.5rem 0 0; padding: 0 var(--borde) 1.25rem;
-  display: grid; grid-auto-flow: column; grid-auto-columns: clamp(15rem, 27vw, 22rem); gap: 1rem;
-  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--borde);
-  scrollbar-width: thin; scrollbar-color: #555 transparent;
+  list-style: none; margin: 3rem auto 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 1.25rem;
 }
-.galeria:focus-visible { outline-color: var(--papel); outline-offset: -3px; }
-.galeria li { scroll-snap-align: start; }
+@media (max-width: 48rem) { .galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 0.75rem; } }
 .galeria figure { margin: 0; display: grid; gap: 0.75rem; }
 .mechon { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: linear-gradient(160deg, var(--de), var(--a)); }
 .mechon img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.galeria figcaption { font-size: 0.9rem; color: var(--gris-claro); }
+.galeria figcaption { font-size: 0.9rem; color: var(--gris-claro); text-align: center; }
 
 /* --- Pie --- */
 
@@ -309,4 +303,4 @@ input:checked + .dia small { color: var(--gris-claro); }
 .legal-pagina h1 { font-size: clamp(2.75rem, 6vw, 4.25rem); margin-bottom: 1rem; }
 .legal-pagina h2 { font-size: 1.75rem; margin: 2.5rem 0 0.5rem; }
 .legal-pagina p + p { margin-top: 0.75rem; }
-mark { background: var(--rosa); padding: 0 0.2em; }
+mark { background: var(--piedra); padding: 0 0.2em; }

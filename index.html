@@ -9,9 +9,9 @@
   <link rel="icon" href="icono.svg" type="image/svg+xml">
   <link rel="preload" href="fuentes/bodoni-it.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="fuentes/figtree.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="estilo-4.css">
+  <link rel="stylesheet" href="estilo-5.css">
   <link rel="preload" href="fotos/portada.jpg" as="image">
-  <script type="module" src="web.js?v=5"></script>
+  <script type="module" src="web.js?v=6"></script>
 </head>
 <body>
   <a class="saltar" href="#reservar">Ir a reservar</a>
@@ -31,25 +31,24 @@
 
   <main>
     <section class="portada" aria-labelledby="t-portada">
-      <div class="portada-texto">
-        <p class="portada-nombre" aria-hidden="true" data-dato="nombre">Susana Quiñones</p>
-        <div>
-          <h1 id="t-portada" data-dato="titular">Tu pelo, cuidado desde la raíz.</h1>
-          <p class="entrada" data-dato="sobre">Antes de cortar, miramos cómo está tu cuero cabelludo y hablamos de cómo te peinas cada día. Así sales con un pelo que también te funciona en casa. Color sin amoniaco y siempre con cita.</p>
-          <p class="portada-botones">
-            <a class="boton" href="#reservar">Reservar hora</a>
-            <a class="boton suave" href="#trabajos">Ver trabajos</a>
-          </p>
-          <p class="portada-datos">
-            <a data-mapa href="https://www.google.com/maps/search/?api=1&query=Terrassa+Barcelona" data-dato="direccion">Terrassa, Barcelona</a>
-          </p>
-        </div>
+      <div class="escena">
+        <p class="nombre-a" aria-hidden="true" data-nombre-parte="1">Susana</p>
+        <figure class="portada-foto con-foto">
+          <img data-foto="salon" src="fotos/portada.jpg" alt="" fetchpriority="high">
+          <!-- Sin foto: pelo dibujado a trazos. -->
+          <svg class="melena" data-melena="rubio" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+        </figure>
+        <p class="nombre-b" aria-hidden="true" data-nombre-parte="2">Quiñones</p>
       </div>
-      <figure class="portada-foto con-foto">
-        <img data-foto="salon" src="fotos/portada.jpg" alt="" fetchpriority="high">
-        <!-- Sin foto: pelo dibujado a trazos, en rubio rosado. -->
-        <svg class="melena" data-melena="rubio" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
-      </figure>
+      <div class="portada-texto">
+        <h1 id="t-portada" data-dato="titular">Tu pelo, cuidado desde la raíz.</h1>
+        <p class="entrada" data-dato="sobre">Antes de cortar, miramos cómo está tu cuero cabelludo y hablamos de cómo te peinas cada día. Así sales con un pelo que también te funciona en casa. Color sin amoniaco y siempre con cita.</p>
+        <p class="portada-botones">
+          <a class="boton" href="#reservar">Reservar hora</a>
+          <a class="boton suave" href="#trabajos">Ver trabajos</a>
+        </p>
+        <p class="portada-datos"><a data-mapa href="https://www.google.com/maps/search/?api=1&query=Terrassa+Barcelona" data-dato="direccion">Terrassa, Barcelona</a></p>
+      </div>
     </section>
 
     <section class="reserva" id="reservar" aria-labelledby="t-reserva">
@@ -91,7 +90,7 @@
         </div>
         <p class="mas" data-opcional><a data-instagram href="https://www.instagram.com/susanaestilistas">Más en Instagram: @<span data-dato="instagram">susanaestilistas</span></a></p>
       </div>
-      <ul id="galeria" class="galeria" tabindex="0" aria-label="Trabajos recientes. Desliza para ver más."></ul>
+      <ul id="galeria" class="ancho galeria" aria-label="Trabajos recientes"></ul>
     </section>
     <section class="tienda" id="tienda" aria-labelledby="productos-t">
       <div class="ancho">
@@ -102,7 +101,10 @@
         <ul id="productos" class="productos"></ul>
         <div id="cesta" class="cesta" hidden>
           <p class="cesta-total" aria-live="polite"><span id="cesta-cuenta"></span><b id="cesta-euros"></b></p>
-          <button type="button" class="boton" id="cesta-seguir">Apartar para recoger</button>
+          <div class="cesta-botones">
+            <button type="button" class="boton suave" id="cesta-cancelar">Cancelar pedido</button>
+            <button type="button" class="boton" id="cesta-seguir">Apartar para recoger</button>
+          </div>
           <form id="form-pedido" class="datos" novalidate hidden></form>
         </div>
       </div>

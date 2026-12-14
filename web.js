@@ -40,6 +40,9 @@ function pintarDatos() {
     e.textContent = f[e.dataset.dato];
     (e.closest('[data-opcional]') ?? e).hidden = f[e.dataset.dato] === '';
   }
+  // El nombre partido en dos para la portada: la primera palabra y el resto.
+  const [primera, ...resto] = f.nombre.trim().split(/\s+/);
+  for (const e of todos('[data-nombre-parte]')) e.textContent = e.dataset.nombreParte === '1' ? primera : resto.join(' ');
   const numero = f.telefono.replace(/\s/g, '');
   const completo = numero.startsWith('+') ? numero : `+34${numero}`;
   for (const e of todos('a[data-llamar]')) e.href = `tel:${completo}`;
@@ -435,6 +438,7 @@ function pintarCesta() {
   $('#cesta-cuenta').textContent = unidades === 1 ? '1 producto' : `${unidades} productos`;
   $('#cesta-euros').textContent = euros(total);
   if ($('#form-pedido').hidden) $('#cesta-seguir').hidden = !unidades;
+  $('#cesta-cancelar').hidden = !unidades;
   const enviar = $('#form-pedido .boton');
   if (enviar) enviar.disabled = !unidades;
   $('#tienda .hecho')?.remove();
@@ -462,6 +466,7 @@ function montarPedido() {
       form.replaceWith(nuevo);
       montarPedido();
       $('#cesta-seguir').hidden = true;
+      $('#cesta-cancelar').hidden = true;
       $('#cesta').append(ok);
       $('#cesta .cesta-total').hidden = true;
     },
@@ -472,6 +477,18 @@ $('#cesta-seguir')?.addEventListener('click', () => {
   $('#cesta-seguir').hidden = true;
   $('#form-pedido').hidden = false;
   $('#form-pedido').elements.nombre.focus();
+});
+// Cancelar: se vacía la cesta y desaparece el resumen del pedido.
+$('#cesta-cancelar')?.addEventListener('click', () => {
+  cesta.clear();
+  pintarProductos();
+  const form = $('#form-pedido');
+  form.reset();
+  form.hidden = true;
+  for (const e of form.querySelectorAll('[aria-invalid]')) e.removeAttribute('aria-invalid');
+  for (const e of form.querySelectorAll('.fallo')) e.hidden = true;
+  pintarCesta();
+  $('#productos-t').scrollIntoView({ block: 'start' });
 });
 $('#productos')?.addEventListener('click', () => { $('#cesta .cesta-total').hidden = false; });
 
